@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import TravelNotice
+from .models import TravelNotice, NoticeTemplate
 
 
 class TravelNoticeSerializer(serializers.ModelSerializer):
@@ -21,3 +21,21 @@ class TravelNoticeSerializer(serializers.ModelSerializer):
             "is_sent",
             "created_at",
         ]
+
+
+class NoticeTemplateSerializer(serializers.ModelSerializer):
+    notice_type_label = serializers.CharField(source="get_notice_type_display", read_only=True)
+
+    class Meta:
+        model = NoticeTemplate
+        fields = [
+            "id",
+            "name",
+            "notice_type",
+            "notice_type_label",
+            "title",
+            "content",
+            "is_system",
+            "created_at",
+        ]
+        read_only_fields = ["is_system", "created_at"]
